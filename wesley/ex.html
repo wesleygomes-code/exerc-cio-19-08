@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semáforo na Rua</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            position: relative;
+
+            /* Céu */
+            background: linear-gradient(
+                to bottom,
+                #70c5ed 0%,
+                #b9e4f7 55%,
+                #777 55%,
+                #444 100%
+            );
+        }
+
+        /* =========================
+           PRÉDIOS
+        ========================= */
+
+        .predios {
+            position: absolute;
+            bottom: 45%;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            display: flex;
+            align-items: flex-end;
+            z-index: 1;
+        }
+
+        .predio {
+            position: relative;
+            height: 100%;
+            flex: 1;
+            border: 2px solid #333;
+        }
+
+        .predio:nth-child(1) {
+            height: 75%;
+            background: #555;
+        }
+
+        .predio:nth-child(2) {
+            height: 90%;
+            background: #777;
+        }
+
+        .predio:nth-child(3) {
+            height: 65%;
+            background: #444;
+        }
+
+        .predio:nth-child(4) {
+            height: 100%;
+            background: #666;
+        }
+
+        .predio:nth-child(5) {
+            height: 80%;
+            background: #505050;
+        }
+
+        .predio:nth-child(6) {
+            height: 70%;
+            background: #777;
+        }
+
+        /* Janelas */
+
+        .janelas {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            bottom: 15px;
+
+            background:
+                repeating-linear-gradient(
+                    to right,
+                    #f5d76e 0px,
+                    #f5d76e 15px,
+                    transparent 15px,
+                    transparent 35px
+                ),
+
+                repeating-linear-gradient(
+                    to bottom,
+                    transparent 0px,
+                    transparent 35px,
+                    #333 35px,
+                    #333 40px
+                );
+
+            opacity: 0.8;
+        }
+
+        /* =========================
+           CALÇADA
+        ========================= */
+
+        .calcada {
+            position: absolute;
+            bottom: 45%;
+            left: 0;
+            width: 100%;
+            height: 45px;
+
+            background: #999;
+            border-top: 5px solid #666;
+            border-bottom: 5px solid #777;
+
+            z-index: 3;
+        }
+
+        /* =========================
+           RUA
+        ========================= */
+
+        .rua {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 45%;
+
+            background: #3d3d3d;
+            z-index: 2;
+        }
+
+        /* Linha da rua */
+
+        .rua::before {
+            content: "";
+            position: absolute;
+            top: 55%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+
+            background: repeating-linear-gradient(
+                to right,
+                #f5d76e 0px,
+                #f5d76e 80px,
+                transparent 80px,
+                transparent 150px
+            );
+        }
+
+        /* =========================
+           FAIXA DE PEDESTRES
+        ========================= */
+
+        .faixa {
+            position: absolute;
+            bottom: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+
+            width: 400px;
+            height: 100px;
+
+            background: repeating-linear-gradient(
+                to right,
+                white 0px,
+                white 35px,
+                transparent 35px,
+                transparent 65px
+            );
+
+            opacity: 0.9;
+            z-index: 4;
+        }
+
+        /* =========================
+           POSTE
+        ========================= */
+
+        .poste {
+            position: absolute;
+            bottom: 45%;
+            left: calc(50% + 145px);
+
+            width: 15px;
+            height: 350px;
+
+            background: #292929;
+
+            z-index: 5;
+        }
+
+        /* Braço do poste */
+
+        .poste::before {
+            content: "";
+
+            position: absolute;
+            top: 0;
+            left: -100px;
+
+            width: 115px;
+            height: 15px;
+
+            background: #292929;
+        }
+
+        /* =========================
+           SEMÁFORO
+        ========================= */
+
+        #semaforo {
+            position: relative;
+
+            width: 250px;
+
+            z-index: 10;
+
+            filter:
+                drop-shadow(0 10px 8px rgba(0, 0, 0, 0.5));
+        }
+
+        /* =========================
+           NUVENS
+        ========================= */
+
+        .nuvem {
+            position: absolute;
+
+            width: 120px;
+            height: 40px;
+
+            background: white;
+            border-radius: 50px;
+
+            opacity: 0.8;
+
+            z-index: 0;
+        }
+
+        .nuvem::before,
+        .nuvem::after {
+            content: "";
+
+            position: absolute;
+
+            background: white;
+
+            border-radius: 50%;
+        }
+
+        .nuvem::before {
+            width: 55px;
+            height: 55px;
+
+            top: -25px;
+            left: 20px;
+        }
+
+        .nuvem::after {
+            width: 70px;
+            height: 70px;
+
+            top: -35px;
+            right: 15px;
+        }
+
+        .nuvem1 {
+            top: 12%;
+            left: 8%;
+        }
+
+        .nuvem2 {
+            top: 20%;
+            right: 10%;
+            transform: scale(0.8);
+        }
+
+        /* =========================
+           SOL
+        ========================= */
+
+        .sol {
+            position: absolute;
+
+            top: 8%;
+            right: 25%;
+
+            width: 80px;
+            height: 80px;
+
+            background: #ffd84d;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 30px rgba(255, 216, 77, 0.8);
+
+            z-index: 0;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SOL -->
+    <div class="sol"></div>
+
+    <!-- NUVENS -->
+    <div class="nuvem nuvem1"></div>
+    <div class="nuvem nuvem2"></div>
+
+    <!-- PRÉDIOS -->
+    <div class="predios">
+
+        <div class="predio">
+            <div class="janelas"></div>
+        </div>
+
+        <div class="predio">
+            <div class="janelas"></div>
+        </div>
+
+        <div class="predio">
+            <div class="janelas"></div>
+        </div>
+
+        <div class="predio">
+            <div class="janelas"></div>
+        </div>
+
+        <div class="predio">
+            <div class="janelas"></div>
+        </div>
+
+        <div class="predio">
+            <div class="janelas"></div>
+        </div>
+
+    </div>
+
+    <!-- CALÇADA -->
+    <div class="calcada"></div>
+
+    <!-- RUA -->
+    <div class="rua"></div>
+
+    <!-- FAIXA DE PEDESTRES -->
+    <div class="faixa"></div>
+
+    <!-- POSTE -->
+    <div class="poste"></div>
+
+    <!-- SEMÁFORO -->
+    <img
+        id="semaforo"
+        src="semaforo_vermelho-removebg-preview.png"
+        alt="Semáforo"
+    >
+
+    <script>
+
+        const semaforo = document.getElementById("semaforo");
+
+        function vermelho() {
+
+            semaforo.src =
+                "semaforo_vermelho-removebg-preview.png";
+
+            setTimeout(amarelo, 6000);
+        }
+
+        function amarelo() {
+
+            semaforo.src =
+                "semaforo_amarelo-removebg-preview.png";
+
+            setTimeout(verde, 3000);
+        }
+
+        function verde() {
+
+            semaforo.src =
+                "semaforo_verde-removebg-preview.png";
+
+            setTimeout(vermelho, 6000);
+        }
+
+        /* Começa no vermelho */
+        vermelho();
+
+    </script>
+
+</body>
+</html>
